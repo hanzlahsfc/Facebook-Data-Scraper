@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "Facebook Data Scraper",
   "version": "1.0.0",
-  "description": "Extract business contact data from Facebook search results.",
+  "description": "Extract business contact data from Facebook Pages search results. Supports enriched mode for email, phone, and website detection.",
   "permissions": [
     "activeTab",
     "scripting",
@@ -17,7 +17,8 @@
     "https://*.facebook.com/*"
   ],
   "action": {
-    "default_popup": "popup.html"
+    "default_popup": "popup.html",
+    "default_icon": "logo.svg"
   },
   "background": {
     "service_worker": "background.js"
