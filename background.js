@@ -37,8 +37,22 @@ function getFacebookPageKey(url) {
 
 function isSameFacebookPage(expectedUrl, actualUrl) {
   const expectedKey = getFacebookPageKey(expectedUrl);
+  if (!expectedKey) return false;
+
+  // Direct key match (most common case)
   const actualKey = getFacebookPageKey(actualUrl);
-  return Boolean(expectedKey && actualKey && expectedKey === actualKey);
+  if (actualKey === expectedKey) return true;
+
+  // Some pages redirect to /pages/Name/ID format — check if our slug appears in the path
+  try {
+    const actual = new URL(actualUrl);
+    const actualPath = actual.pathname.toLowerCase();
+    if (actualPath.includes('/' + expectedKey + '/') || actualPath.endsWith('/' + expectedKey)) {
+      return true;
+    }
+  } catch (_) {}
+
+  return false;
 }
 
 chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
