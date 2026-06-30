@@ -282,12 +282,19 @@ function attemptNavigateAndEnrich(tabId, profileUrl, baseRecord, timeoutMs) {
                 return;
               }
 
+              const enrichedName = response.data.name || '';
+              const lower = enrichedName.toLowerCase();
+              // If enrichment returned a generic FB name, keep the original list-scraped name
+              const finalName = (!enrichedName || lower.includes('notifications') || lower === 'chats' || lower.includes('facebook'))
+                ? baseRecord.name
+                : enrichedName;
+
               settle({
                 ok: true,
                 data: {
                   ...baseRecord,
                   ...response.data,
-                  name: response.data.name || baseRecord.name,
+                  name: finalName,
                   url: baseRecord.url,
                 },
               });
